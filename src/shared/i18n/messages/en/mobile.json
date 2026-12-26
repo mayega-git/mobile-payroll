@@ -1,0 +1,47 @@
+{
+  "appTitle": "Yowyob Paie",
+  "auth": {
+    "welcome": "Welcome back",
+    "tagline": "Your daily Human Resources workspace, made simple.",
+    "cardTitle": "Sign in",
+    "emailLabel": "Username or email",
+    "passwordLabel": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign in",
+    "footer": "Employee & Human Resources Workspace - Cameroon",
+    "demoSection": "Direct template preview (demo mock data)",
+    "enterEmployee": "Preview Employee space",
+    "enterHrAdmin": "Preview Human Resources Administrator space",
+    "allAccounts": "All accounts (10 actors)",
+    "acceptInvitation": "Accept an invitation",
+    "forgotModalTitle": "Password reset",
+    "forgotModalBody": "In UI preview mode, open All accounts to switch across every actor workspace or test the invitation workflow."
+  },
+  "accounts": {
+    "title": "All accounts",
+    "subtitle": "Instant switch across every business role and real KSM permission set",
+    "dormantNote": "Architecture note: Human Resources Controller is dormant (removed on backend; covered by Human Resources Administrator).",
+    "enterSpace": "Open workspace",
+    "inspectPermissions": "View permissions",
+    "permissionSummary": "{count} permissions",
+    "singleHolderRule": "Single-function rule: Employee + at most 1 business function per account."
+  },
+  "invitations": {
+    "title": "Employee invitation",
+    "subtitle": "4-step flow: Human Resources request, System Admin validation, email invite and yowauth acceptance",
+    "acceptTitle": "Invitation acceptance",
+    "tokenLabel": "Invitation token",
+    "acceptBtn": "Activate organization access",
+    "createAccountBtn": "Create account on yowauth"
+  },
+  "skeleton": {
+    "title": "Welcome back",
+    "subtitle": "Yowyob HRM UI Prototype (mock data)",
+    "languageLabel": "Language",
+    "switchLanguage": "Switch to French"
+  },
+  "a11y": {
+    "switchLanguageHint": "Toggle application language between French and English"
+  }
+}
