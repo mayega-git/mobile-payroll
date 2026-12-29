@@ -1,0 +1,47 @@
+{
+  "appTitle": "Yowyob Paie",
+  "auth": {
+    "welcome": "Bienvenue chez vous",
+    "tagline": "Votre quotidien professionnel, en toute simplicité.",
+    "cardTitle": "Connexion",
+    "emailLabel": "Identifiant ou e-mail",
+    "passwordLabel": "Mot de passe",
+    "rememberMe": "Se souvenir de moi",
+    "forgotPassword": "Mot de passe oublié ?",
+    "signIn": "Se connecter",
+    "footer": "Espace employé & des Ressources Humaines - Cameroun",
+    "demoSection": "Aperçu direct des templates (données de demonstration)",
+    "enterEmployee": "Voir l'espace Employé",
+    "enterHrAdmin": "Voir l'espace Administrateur des Ressources Humaines",
+    "allAccounts": "Tous les comptes (10 acteurs)",
+    "acceptInvitation": "Accepter une invitation",
+    "forgotModalTitle": "Reinitialisation du mot de passe",
+    "forgotModalBody": "En mode demonstration UI, utilisez la vue Tous les comptes pour explorer chaque acteur ou tester le workflow d'invitation."
+  },
+  "accounts": {
+    "title": "Tous les comptes",
+    "subtitle": "Bascule instantanee entre tous les profils metiers et permissions KSM",
+    "dormantNote": "Note architecture : le rôle Contrôleur de gestion des Ressources Humaines est dormant (supprime cote serveur ; permissions couvertes par Administrateur des Ressources Humaines).",
+    "enterSpace": "Ouvrir cet espace",
+    "inspectPermissions": "Voir permissions",
+    "permissionSummary": "{count} permissions",
+    "singleHolderRule": "Regle anti-cumul : Employé + au plus 1 fonction metier par compte."
+  },
+  "invitations": {
+    "title": "Invitation employé",
+    "subtitle": "Workflow en 4 etapes : demandes Ressources Humaines, validation Admin système, envoi email et acceptation yowauth",
+    "acceptTitle": "Acceptation d'invitation",
+    "tokenLabel": "Jeton d'invitation",
+    "acceptBtn": "Activer mon rattachement",
+    "createAccountBtn": "Créer mon compte sur yowauth"
+  },
+  "skeleton": {
+    "title": "Bienvenue chez vous",
+    "subtitle": "Prototype UI Yowyob HRM (données de demonstration)",
+    "languageLabel": "Langue",
+    "switchLanguage": "Passer en anglais"
+  },
+  "a11y": {
+    "switchLanguageHint": "Bascule la langue de l'interface entre le francais et l'anglais"
+  }
+}
