@@ -107,8 +107,8 @@ export function CostDonut({
               strokeDasharray={[arc.length, LENGTH - arc.length]}
               strokeDashoffset={-arc.start}
               // Start at twelve o'clock.
-              rotation={-90}
-              origin={`${SIZE / 2}, ${SIZE / 2}`}
+              // SVG attribute: `rotation`/`origin` emit an invalid DOM property on web.
+              transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
             />
           ))}
         </Svg>
