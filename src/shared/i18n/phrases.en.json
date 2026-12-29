@@ -237,5 +237,11 @@
  "La liste des salariés est en cours de chargement.": "The employee list is still loading.",
  "La liste des salariés n’a pas pu être chargée : aucun cycle lancé.": "The employee list could not be loaded: no run was launched.",
  "Le service est momentanément indisponible. Réessayez dans un instant.": "The service is temporarily unavailable. Please try again shortly.",
- "Une erreur inattendue est survenue. Réessayez ou contactez le support.": "An unexpected error occurred. Try again or contact support."
+ "Une erreur inattendue est survenue. Réessayez ou contactez le support.": "An unexpected error occurred. Try again or contact support.",
+ "Employés concernés": "Employees concerned",
+ "Cycle de paie": "Payroll cycle",
+ "Configuration paie": "Payroll setup",
+ "Sortie paie": "Payroll output",
+ "Cas spéciaux": "Special cases",
+ "Aide": "Help"
 }

@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, BackHandler, Pressable, ScrollView, StyleShee
 import { Calendar } from '@/shared/ui/Calendar';
 import { Icon } from '@/shared/ui/Icon';
 import { BrandHeader, PrimaryButton, ScreenFrame, WhiteCard } from '@/shared/ui/Primitives';
+import { HeaderTools } from '@/shared/ui/HeaderTools';
 import { Text, TextInput } from '@/shared/ui/Text';
 import { colors, radius, spacing, TOUCH_TARGET_MIN } from '@/shared/ui/theme';
 
@@ -56,6 +57,7 @@ export function Screen({
         subtitle={page ? undefined : subtitle}
         badgeText={badge}
         onBack={page ? page.props.onClose : back ? goBack : undefined}
+        rightAction={page || back ? undefined : <HeaderTools />}
       />
       <ScrollView key={page ? 'page' : 'content'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         {page ?? children}

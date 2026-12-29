@@ -54,6 +54,7 @@ export function VariablesScreen({ back = false }: { back?: boolean }) {
         <PrimaryButton label="Mois suivant" variant="outline" onPress={() => setPeriod(shift(period, 1))} />
       </View>
       <HeroDarkCard>
+        <InfoRow label="Employés concernés" value={String(active.length)} />
         <InfoRow label="Saisies effectuées" value={`${saved.length} / ${active.length}`} />
         <InfoRow label="Heures supplémentaires" value={String(sum(['overtimeHoursDay', 'overtimeHoursNight', 'overtimeHoursSundayHoliday']))} />
         <InfoRow label="Primes du mois" value={money(sum(['bonuses']))} />

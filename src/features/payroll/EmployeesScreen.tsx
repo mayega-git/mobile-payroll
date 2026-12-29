@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { useWebMessages } from '@/shared/i18n/useWebMessages';
 import { useCan, useIsStandalone } from '@/features/auth';
 import { apiRequest } from '@/shared/api/client';
 import { csvFile, pickSaveFolder, shareFile } from '@/shared/files/files';
@@ -47,9 +48,10 @@ const FIELDS: Field[] = [
 ];
 
 export function EmployeesScreen() {
+  const say = useWebMessages('payroll');
   const standalone = useIsStandalone();
   // HRM organizations manage their people in the HRM application: read only here.
-  const resource = useResource<Row[]>(standalone ? '/api/payroll/employees' : '/api/payroll/roster');
+  const resource = useResource<Row[]>(standalone ? '/api/payroll/employees' : null);
   const canRun = useCan('hrm:payroll:run') && standalone;
   const [sheet, setSheet] = useState<'create' | 'import' | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -69,11 +71,21 @@ export function EmployeesScreen() {
     }
   };
 
+  if (!standalone) {
+    return (
+      <Screen title="Employés paie" testID="payroll-employees-screen">
+        <WhiteCard>
+          <Text style={styles.title}>{say('localEmployees.hrmManaged.title')}</Text>
+          <Text style={styles.muted}>{say('localEmployees.hrmManaged.body')}</Text>
+        </WhiteCard>
+      </Screen>
+    );
+  }
   return (
     <Screen title="Employés paie" testID="payroll-employees-screen">
       {resource.data ? (
         <HeroDarkCard>
-          <InfoRow label="Source" value={standalone ? 'Données de paie locales' : 'Module des Ressources Humaines'} />
+          <InfoRow label="Source" value="Données de paie locales" />
           <InfoRow label="Total" value={String(resource.data.length)} />
           <InfoRow label="Actifs" value={String(resource.data.filter((e) => e.active !== false).length)} />
         </HeroDarkCard>
