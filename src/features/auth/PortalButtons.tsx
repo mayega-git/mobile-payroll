@@ -1,25 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
-import { isPortalLoginEnabled, signInWithPortal, type PortalSession } from '@/shared/api/sso';
+import { signInWithPortal, type PortalSession } from '@/shared/api/sso';
+import { useWebMessages } from '@/shared/i18n/useWebMessages';
 import { PrimaryButton } from '@/shared/ui/Primitives';
 import { Text } from '@/shared/ui/Text';
 
-/** Vrai quand le serveur mobile a le portail configuré : c'est alors la seule connexion. */
-export function usePortalEnabled(baseUrl: string | undefined): boolean {
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => {
-    let current = true;
-    void isPortalLoginEnabled(baseUrl).then((value) => {
-      if (current) setEnabled(value);
-    });
-    return () => {
-      current = false;
-    };
-  }, [baseUrl]);
-  return enabled;
-}
-
-/** « Se connecter » et « Créer un compte » : le portail fait tout le parcours. */
+/** The two entries of the web login page; the portal does the whole journey. */
 export function PortalButtons({
   baseUrl,
   onSession,
@@ -27,6 +13,7 @@ export function PortalButtons({
   baseUrl?: string;
   onSession: (session: PortalSession) => Promise<void> | void;
 }) {
+  const say = useWebMessages('auth');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,7 +24,8 @@ export function PortalButtons({
       const session = await signInWithPortal(baseUrl, prompt);
       if (session) await onSession(session);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'La connexion n’a pas abouti. Recommencez.');
+      // The server says why when it can ("not configured"); otherwise the web sentence.
+      setError(cause instanceof Error && cause.message ? cause.message : say('login.ssoFailed'));
     } finally {
       setBusy(false);
     }
@@ -50,19 +38,8 @@ export function PortalButtons({
           {error}
         </Text>
       ) : null}
-      <PrimaryButton
-        testID="sso-sign-in"
-        label={busy ? 'Connexion…' : 'Se connecter avec Yowyob'}
-        disabled={busy}
-        onPress={() => void open()}
-      />
-      <PrimaryButton
-        testID="sso-create"
-        label="Créer un compte"
-        variant="outline"
-        disabled={busy}
-        onPress={() => void open('create')}
-      />
+      <PrimaryButton testID="sso-sign-in" label={say('login.ssoConnect')} disabled={busy} onPress={() => void open()} />
+      <PrimaryButton testID="sso-create" label={say('login.ssoCreate')} variant="outline" disabled={busy} onPress={() => void open('create')} />
     </>
   );
 }

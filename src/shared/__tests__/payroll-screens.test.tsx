@@ -3,7 +3,7 @@ import React from 'react';
 import { Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { describeLoginError, LoginScreen } from '@/features/auth/LoginScreen';
+import { LoginScreen } from '@/features/auth/LoginScreen';
 import { SessionProvider } from '@/features/auth';
 import { EmployeesScreen } from '@/features/payroll/EmployeesScreen';
 import { parseBands, SectionScreen } from '@/features/payroll/resources';
@@ -56,14 +56,11 @@ beforeEach(() => {
 });
 
 describe('payroll screens', () => {
-  it('signs in with a username field and explains the failures', async () => {
+  it('offers only the portal, as the web login page does', async () => {
     await show(<LoginScreen />);
-    await fireEvent.press(screen.getByTestId('login-submit-btn'));
-    expect(screen.getByText('Saisissez votre identifiant et votre mot de passe.')).toBeTruthy();
-    // No server address reaches the screen.
-    expect(describeLoginError(new Error('x'))).toBe('Le service est momentanément indisponible. Réessayez dans un instant.');
-    const reminder = new HttpError({ status: 401, errorCode: 'AUTH_YOWYOB_IDENTITY_REMINDER_SENT', message: 'x' });
-    expect(describeLoginError(reminder)).toContain('identifiant');
+    expect(screen.getByTestId('sso-sign-in')).toBeTruthy();
+    expect(screen.getByTestId('sso-create')).toBeTruthy();
+    expect(screen.queryByTestId('login-password-input')).toBeNull();
   });
 
   it('validates a calculated run only after confirmation', async () => {

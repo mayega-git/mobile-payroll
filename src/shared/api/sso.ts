@@ -2,13 +2,21 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
 import { apiRequest, setRuntimeTokens } from './client';
-import type { LoginStepResult } from './auth-api';
+import type { SessionUser, WorkspaceContext } from '@/shared/types/auth';
+
 
 /**
  * Connexion par le portail Yowyob : le navigateur passe par le serveur mobile, qui parle au portail
  * et au Noyau. L'application ne voit ni mot de passe, ni clé, ni jeton du Noyau.
  */
-export type PortalSession = Extract<LoginStepResult, { step: 'authenticated' | 'change_password' }>;
+export type PortalSession = {
+  accessToken: string;
+  refreshToken: string;
+  expiresAt: number;
+  user: SessionUser;
+  workspace?: WorkspaceContext;
+  forcePasswordChange: boolean;
+};
 
 const appRedirect = () => Linking.createURL('sso');
 
