@@ -59,7 +59,7 @@ describe('payroll screens', () => {
   it('offers only the portal, as the web login page does', async () => {
     await show(<LoginScreen />);
     expect(screen.getByTestId('sso-sign-in')).toBeTruthy();
-    expect(screen.getByTestId('sso-create')).toBeTruthy();
+    expect(screen.queryByTestId('sso-create')).toBeNull();
     expect(screen.queryByTestId('login-password-input')).toBeNull();
   });
 

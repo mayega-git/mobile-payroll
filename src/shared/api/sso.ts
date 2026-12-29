@@ -21,13 +21,13 @@ export type PortalSession = {
 const appRedirect = () => Linking.createURL('sso');
 
 /** null : la personne a refermé le navigateur. */
-export async function signInWithPortal(baseUrl?: string, prompt?: 'login' | 'create'): Promise<PortalSession | null> {
+export async function signInWithPortal(baseUrl?: string): Promise<PortalSession | null> {
   const redirect = appRedirect();
   const { url, secret } = await apiRequest<{ url: string; secret: string }>('/api/auth/sso/prepare', {
     method: 'POST',
     skipAuth: true,
     baseUrl,
-    body: { appRedirect: redirect, ...(prompt ? { prompt } : {}) },
+    body: { appRedirect: redirect },
   });
   const outcome = await WebBrowser.openAuthSessionAsync(url, redirect);
   if (outcome.type !== 'success') return null;
