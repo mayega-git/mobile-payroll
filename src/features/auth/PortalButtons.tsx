@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { signInWithPortal, type PortalSession } from '@/shared/api/sso';
 import { useWebMessages } from '@/shared/i18n/useWebMessages';
 import { PrimaryButton } from '@/shared/ui/Primitives';
 import { Text } from '@/shared/ui/Text';
+import { colors, TOUCH_TARGET_MIN } from '@/shared/ui/theme';
 
 /** The two entries of the web login page; the portal does the whole journey. */
 export function PortalButtons({
@@ -39,7 +41,14 @@ export function PortalButtons({
         </Text>
       ) : null}
       <PrimaryButton testID="sso-sign-in" label={say('login.ssoConnect')} disabled={busy} onPress={() => void open()} />
-      <PrimaryButton testID="sso-create" label={say('login.ssoCreate')} variant="outline" disabled={busy} onPress={() => void open('create')} />
+      <Pressable testID="sso-create" accessibilityRole="link" disabled={busy} onPress={() => void open('create')} style={styles.link}>
+        <Text style={styles.linkText}>{say('login.ssoCreate')}</Text>
+      </Pressable>
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  link: { minHeight: TOUCH_TARGET_MIN, alignItems: 'center', justifyContent: 'center' },
+  linkText: { fontSize: 13, fontWeight: '600', color: colors.primary },
+});
