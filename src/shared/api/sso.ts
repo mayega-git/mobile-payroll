@@ -20,15 +20,6 @@ export type PortalSession = {
 
 const appRedirect = () => Linking.createURL('sso');
 
-export async function isPortalLoginEnabled(baseUrl?: string): Promise<boolean> {
-  try {
-    const config = await apiRequest<{ enabled?: boolean }>('/api/auth/sso/config', { skipAuth: true, baseUrl });
-    return config?.enabled === true;
-  } catch {
-    return false;
-  }
-}
-
 /** null : la personne a refermé le navigateur. */
 export async function signInWithPortal(baseUrl?: string, prompt?: 'login' | 'create'): Promise<PortalSession | null> {
   const redirect = appRedirect();
