@@ -142,6 +142,7 @@ async function send(path: string, opts: ApiRequestOptions): Promise<Response> {
       headers['Idempotency-Key'] = opts.idempotencyKey;
     }
 
+    // A network failure is told in the user's words, not the engine's.
     return fetch(buildApiUrl(path, baseUrl), {
       method,
       headers,
@@ -151,6 +152,8 @@ async function send(path: string, opts: ApiRequestOptions): Promise<Response> {
           : typeof opts.body === 'string'
             ? opts.body
             : JSON.stringify(opts.body),
+    }).catch(() => {
+      throw new HttpError({ status: 0, errorCode: 'NETWORK_ERROR', message: 'Le service est momentanément indisponible. Réessayez dans un instant.' });
     });
   };
 
@@ -172,7 +175,7 @@ function failure(res: Response, json: ApiEnvelope<unknown> | null, skipAuth?: bo
   return new HttpError({
     status: res.status,
     errorCode: json?.errorCode ?? `HTTP_${res.status}`,
-    message: json?.message ?? `Erreur serveur (${res.status})`,
+    message: json?.message ?? 'Une erreur inattendue est survenue. Réessayez ou contactez le support.',
     requestId: json?.requestId,
     validationErrors: json?.validationErrors,
   });

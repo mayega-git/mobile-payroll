@@ -20,9 +20,9 @@ import { colors, radius, spacing, TOUCH_TARGET_MIN } from '@/shared/ui/theme';
 import { PortalButtons, usePortalEnabled } from './PortalButtons';
 import { useSession } from './session-context';
 
-export function describeLoginError(error: unknown, apiBaseUrl: string): string {
+export function describeLoginError(error: unknown): string {
   if (!(error instanceof HttpError)) {
-    return `Serveur injoignable (${apiBaseUrl}). Vérifiez que le téléphone et l’ordinateur sont sur le même réseau.`;
+    return 'Le service est momentanément indisponible. Réessayez dans un instant.';
   }
   if (error.errorCode === 'AUTH_YOWYOB_IDENTITY_REMINDER_SENT') {
     return 'Connectez-vous avec votre identifiant, pas avec votre adresse e-mail.';
@@ -70,7 +70,7 @@ export function LoginScreen() {
     try {
       await handle(await request());
     } catch (failure) {
-      setError(describeLoginError(failure, apiBaseUrl));
+      setError(describeLoginError(failure));
     } finally {
       setLoading(false);
     }
@@ -166,7 +166,6 @@ export function LoginScreen() {
             )}
           </WhiteCard>
         )}
-        <Text style={styles.muted}>Serveur : {apiBaseUrl}</Text>
       </ScrollView>
     </ScreenFrame>
   );

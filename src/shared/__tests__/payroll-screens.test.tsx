@@ -60,9 +60,10 @@ describe('payroll screens', () => {
     await show(<LoginScreen />);
     await fireEvent.press(screen.getByTestId('login-submit-btn'));
     expect(screen.getByText('Saisissez votre identifiant et votre mot de passe.')).toBeTruthy();
-    expect(describeLoginError(new Error('x'), 'http://pc:4001')).toContain('http://pc:4001');
+    // No server address reaches the screen.
+    expect(describeLoginError(new Error('x'))).toBe('Le service est momentanément indisponible. Réessayez dans un instant.');
     const reminder = new HttpError({ status: 401, errorCode: 'AUTH_YOWYOB_IDENTITY_REMINDER_SENT', message: 'x' });
-    expect(describeLoginError(reminder, '')).toContain('identifiant');
+    expect(describeLoginError(reminder)).toContain('identifiant');
   });
 
   it('validates a calculated run only after confirmation', async () => {

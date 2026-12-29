@@ -12,7 +12,7 @@ export function errorText(error: unknown): string {
   }
   // A failed fetch is a TypeError; other errors carry a message meant for the user.
   if (error instanceof Error && !(error instanceof TypeError) && error.message) return error.message;
-  return 'Serveur injoignable.';
+  return 'Le service est momentanément indisponible. Réessayez dans un instant.';
 }
 
 type Result<T> = { key: string; data: T | null; error: string | null };
