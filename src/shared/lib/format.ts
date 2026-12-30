@@ -52,7 +52,7 @@ export function formatDateLong(value: Date | string, locale: AppLocale = 'fr'): 
 }
 
 export function formatDateTime(value: Date | string, locale: AppLocale = 'fr'): string {
-  const pattern = locale === 'fr' ? "dd/MM/yyyy 'a' HH'h'mm" : "MM/dd/yyyy 'at' HH:mm";
+  const pattern = locale === 'fr' ? "dd/MM/yyyy 'à' HH'h'mm" : "MM/dd/yyyy 'at' HH:mm";
   return dateFnsFormat(toDate(value), pattern, { locale: locales[locale] });
 }
 
